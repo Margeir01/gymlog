@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gymlog | Logg inn</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#08111f" />
+</head>
+
+<body class="auth-page">
+  <main class="auth-container">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="auth-header">
+        <p class="auth-label">Treningslogg</p>
+        <h1 id="authTitle">Gymlog</h1>
+        <p class="auth-description">
+          Logg økter, øvelser, sett, reps og vekt på en ryddig måte.
+        </p>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div class="form-group">
+          <label for="emailInput">E-post</label>
+          <input
+            type="email"
+            id="emailInput"
+            placeholder="din@epost.no"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Passord</label>
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Minst 6 tegn"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p id="authMessage" class="auth-message" aria-live="polite"></p>
+
+        <div class="auth-actions">
+          <button type="submit" id="loginBtn" class="primary-btn">Logg inn</button>
+          <button type="button" id="registerBtn" class="secondary-btn">Opprett bruker</button>
+        </div>
+      </form>
+
+      <div class="divider">
+        <span>eller</span>
+      </div>
+
+      <button type="button" id="googleLoginBtn" class="google-btn">
+        <span class="google-dot" aria-hidden="true">G</span>
+        Fortsett med Google
+      </button>
+
+      <p class="auth-footer-text">
+        Skoleprosjekt bygget med HTML, CSS, JavaScript og Firebase.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

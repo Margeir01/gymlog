@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gymlog | Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#08111f" />
+</head>
+
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <div class="brand-mark brand-mark--small" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <h1>Gymlog</h1>
+            <p>Treningslogg</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Hovedmeny">
+          <button class="nav-btn active" data-section="dashboardSection" data-label="Dashboard">
+            <span class="nav-icon" aria-hidden="true">D</span>
+            Dashboard
+          </button>
+          <button class="nav-btn" data-section="newWorkoutSection" data-label="Ny økt">
+            <span class="nav-icon" aria-hidden="true">+</span>
+            Ny økt
+          </button>
+          <button class="nav-btn" data-section="historySection" data-label="Historikk">
+            <span class="nav-icon" aria-hidden="true">H</span>
+            Historikk
+          </button>
+          <button class="nav-btn" data-section="exercisesSection" data-label="Øvelser">
+            <span class="nav-icon" aria-hidden="true">Ø</span>
+            Øvelser
+          </button>
+          <button class="nav-btn" data-section="statsSection" data-label="Statistikk">
+            <span class="nav-icon" aria-hidden="true">S</span>
+            Statistikk
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" aria-hidden="true">G</div>
+          <p id="userEmail" class="user-email">Laster bruker...</p>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logg ut</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <div>
+          <p class="page-label">Dashboard</p>
+          <h2>Oversikt</h2>
+        </div>
+      </header>
+
+      <section id="dashboardSection" class="app-section active-section">
+        <div class="section-header">
+          <h3>Treningsoversikt</h3>
+          <p>En rask oversikt over treningen din.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon--green" aria-hidden="true">✓</span>
+            <p>Økter totalt</p>
+            <h4 id="totalWorkouts">0</h4>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon stat-icon--blue" aria-hidden="true">#</span>
+            <p>Sett totalt</p>
+            <h4 id="totalSets">0</h4>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon stat-icon--orange" aria-hidden="true">kg</span>
+            <p>Total vekt løftet</p>
+            <h4 id="totalVolume">0 kg</h4>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon stat-icon--purple" aria-hidden="true">sist</span>
+            <p>Siste økt</p>
+            <h4 id="latestWorkout" class="stat-value--small">Ingen enda</h4>
+          </article>
+        </div>
+      </section>
+
+      <section id="newWorkoutSection" class="app-section">
+        <div class="section-header">
+          <h3>Ny treningsøkt</h3>
+          <p>Logg øvelser, sett, reps og kilo for en ny økt.</p>
+        </div>
+
+        <form id="workoutForm" class="workout-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="workoutTitleInput">Navn på økt</label>
+              <input type="text" id="workoutTitleInput" placeholder="F.eks. Push Day" required>
+            </div>
+
+            <div class="form-group">
+              <label for="workoutDateInput">Dato</label>
+              <input type="date" id="workoutDateInput" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="workoutNotesInput">Notat</label>
+            <textarea id="workoutNotesInput" placeholder="Hvordan gikk økten?"></textarea>
+          </div>
+
+          <div class="exercise-picker">
+            <div class="form-group exercise-search-group">
+              <label for="exerciseSearchPickerInput">Øvelse</label>
+              <input
+                type="search"
+                id="exerciseSearchPickerInput"
+                placeholder="Søk etter øvelse, muskelgruppe eller utstyr"
+                autocomplete="off"
+              >
+              <input type="hidden" id="selectedExerciseIdInput">
+              <div id="exerciseSearchResults" class="exercise-search-results" aria-live="polite"></div>
+              <select id="exerciseSelect" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
+            </div>
+
+            <button type="button" id="addExerciseBtn" class="secondary-btn">Legg til øvelse</button>
+          </div>
+
+          <div id="workoutDraft" class="draft-list"></div>
+
+          <p id="workoutMessage" class="form-message" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" id="saveWorkoutBtn" class="primary-btn">Lagre treningsøkt</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="historySection" class="app-section">
+        <div class="section-header">
+          <h3>Historikk</h3>
+          <p>Tidligere økter du har lagret.</p>
+        </div>
+
+        <div id="workoutHistory" class="history-list">
+          <p class="empty-state">Ingen økter logget enda.</p>
+        </div>
+      </section>
+
+      <section id="exercisesSection" class="app-section">
+        <div class="section-header">
+          <h3>Øvelser</h3>
+          <p>Standard øvelsesbibliotek for første versjon.</p>
+        </div>
+
+        <div id="exerciseList" class="content-card"></div>
+      </section>
+
+      <section id="statsSection" class="app-section">
+        <div class="section-header">
+          <h3>Statistikk</h3>
+          <p>En enkel oppsummering av loggede økter.</p>
+        </div>
+
+        <div id="statsSummary"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
